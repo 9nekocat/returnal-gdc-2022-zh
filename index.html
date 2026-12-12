@@ -1,0 +1,248 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08191c"><title>每次都不同 · 《死亡回归》的程序化世界布局</title><meta name="description" content="Ethan Watson 在 GDC 2022 的《死亡回归》技术分享。96 页非官方简体中文讲义，附互动图解、原稿页码、录像时间和现场问答。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08191c;color:#ecf6ef;font:16px/1.65 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;--mint:#88e5d6;--gold:#ffd466;--dim:#9cb9b8;--line:#ffffff29;--mono:Consolas,"Courier New",monospace;--edge:clamp(22px,5.6vw,120px)}button,input,a{font:inherit;color:inherit}button,a{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;background:none;padding:0;cursor:pointer;text-decoration:none;transition:color .16s,background .16s}button:hover,a:hover{color:var(--gold)}button:disabled{cursor:default;opacity:.38;color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}svg{display:block}body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}header,footer{padding:0 var(--edge);display:flex;justify-content:space-between;align-items:center;gap:22px;position:relative;z-index:2}header{height:77px;border-bottom:1px solid var(--line);font-size:14px}nav,.row{display:flex;align-items:center;gap:clamp(15px,2.2vw,40px)}nav{color:#c9dcd9}nav a,nav button{gap:6px}nav .long{margin-left:-5px}#brand{font:700 16px var(--mono);letter-spacing:2px}#brand svg{width:37px;height:38px;margin-right:5px}.sep{height:16px;width:1px;background:var(--line);margin:0 8px}.brandnote{color:var(--dim);font:13px/1 sans-serif;letter-spacing:2px}#contents{padding:8px 14px;border:1px solid #65807c;border-radius:3px}#contents:hover{background:#233e3e}main{position:relative;overflow:auto;scrollbar-color:#2a5556 #08191c}article{margin:auto;width:100%;max-width:2050px;min-height:100%;padding:42px var(--edge);display:grid;align-items:center;grid-template-columns:1fr 1.09fr;gap:6%}article.hero{isolation:isolate;position:relative;overflow:hidden;grid-template-columns:1fr;min-height:100%;padding-top:55px;padding-bottom:55px}#terrain{width:100%;height:100%;position:absolute;inset:0;z-index:-2}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07171aeb 0%,#07171aba 35%,transparent 64%)}.hero .copy{width:fit-content}.eyebrow{color:var(--mint);font:600 14px/1.6 var(--mono);letter-spacing:2.4px;display:flex;align-items:center;gap:14px}.eyebrow:before{content:"";width:26px;border-top:2px solid currentColor}.hero h1{font-size:clamp(64px,6.75vw,136px);line-height:1.12;letter-spacing:.02em;margin:25px 0 18px;font-weight:850}.subtitle{font-size:clamp(21px,2.05vw,41px);font-weight:500;color:#d9eae7;letter-spacing:.07em;margin-left:-.48em}.speaker{margin:30px 0 40px;color:#b2c9c6;font-size:17px;letter-spacing:.4px}.speaker strong{color:#f5f8ef;font-size:19px}.speaker span{color:#5a8c86;padding:0 12px}.primary{padding:14px 25px;color:#102123;background:var(--gold);border-radius:3px;font-weight:700;gap:25px;min-height:48px}.primary:hover{color:#0b1819;background:#ffe49a}.hero small{color:#adc9c5;font-size:14px;letter-spacing:1px}.data{font:12px var(--mono);letter-spacing:1px;color:#90bcb6}.hero .data{position:absolute;bottom:23px;right:var(--edge)}h1{font-size:clamp(32px,3.22vw,66px);margin:23px 0 26px;letter-spacing:.015em;line-height:1.28;text-wrap:balance}p{margin:0 0 18px;overflow-wrap:anywhere;font-size:clamp(16px,1.22vw,25px);line-height:1.88;color:#afc6c2;text-align:justify}p.lead{font-size:clamp(18px,1.43vw,29px);line-height:1.72;color:#ebf0e9}.refs{display:flex;gap:18px;align-items:center;padding-top:13px;font-size:14px;flex-wrap:wrap}.refs button,.refs a{color:var(--mint);border-bottom:1px solid #88e5d652;gap:6px;padding-bottom:4px}.refs button:hover,.refs a:hover{color:var(--gold)}figure{margin:0;border:1px solid #5b969342;background:radial-gradient(ellipse at 60% 55%,#18414398,transparent 75%),linear-gradient(#79ddcf09 1px,transparent 1px),linear-gradient(90deg,#79ddcf09 1px,transparent 1px),#0b2226;background-size:100% 100%,30px 30px,30px 30px,100% 100%;position:relative;color:#daefea;min-width:0}figure:before,figure:after{content:"";width:12px;height:12px;position:absolute;border:solid var(--mint);pointer-events:none}figure:before{top:-1px;left:-1px;border-width:1px 0 0 1px}figure:after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}figcaption,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:15px 22px;color:#abcac6}figcaption{border-bottom:1px solid #ffffff14;font-size:13px;letter-spacing:1px}.controls{border-top:1px solid #ffffff14;flex-wrap:wrap;min-height:60px}.mini{border:1px solid #54726f;background:#0c2427;padding:6px 14px;border-radius:3px;font-size:14px;min-height:36px}.on{background:#96e1d5;color:#0b1b1b;border-color:var(--mint)}.on:hover{color:#102123;background:#bcfff2}.controls .row{gap:8px;flex-wrap:wrap}.diagram{width:100%;display:block}.diagram text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}.diagram .mono{font-family:var(--mono)}.flow{padding:8% 8%;display:grid;gap:18px;align-content:center;min-height:clamp(265px,25vw,500px)}.step{position:relative;border:1px solid #4b7575;background:#0b2327df;padding:13px 19px;display:flex;align-items:center;gap:20px;line-height:1.45;font-size:clamp(15px,1.22vw,26px)}.step:not(:last-child):after{content:"";position:absolute;height:19px;bottom:-20px;left:29px;border-left:1px solid #75b0a8}.step:last-child{border-color:#ead179aa;color:var(--gold)}.step span{font:14px var(--mono);color:var(--mint)}pre{margin:0;font:clamp(13px,1.15vw,20px)/1.9 var(--mono);white-space:pre-wrap;color:#c0e4de;padding:9% 6%;overflow-wrap:anywhere}pre b{color:var(--gold)}.qa{padding:22px 24px}.qa .row{gap:6px;flex-wrap:wrap}.qa h3{font-size:20px;margin:28px 0 12px}.qa p{font-size:17px}.qa button{padding:5px 12px}
+footer{height:78px;border-top:1px solid var(--line);color:#c6dcd8;background:#08191c;font-size:14px}.counter{font:14px var(--mono);min-width:92px}.counter b{font-size:22px;color:#fff;font-weight:500}.counter span{color:#81a39e}.bar{width:100%;display:flex;align-items:center;gap:4px}.bar button{flex:1;height:32px;position:relative}.bar button:before{content:"";height:4px;width:100%;background:linear-gradient(90deg,var(--mint) var(--pct),#2e4848 var(--pct))}.bar button:hover:before{background:var(--gold)}footer button{white-space:nowrap}footer .row{gap:24px}footer #nxt{color:var(--gold)}#section{font-size:14px;white-space:nowrap;color:#a4beba}dialog{padding:0;color:#eaf4ef;background:#0c2024;border:1px solid #446361;border-radius:6px;width:min(720px,94vw);max-height:90dvh;scrollbar-color:#446361 #0c2024}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}.dh{position:sticky;top:0;background:#0c2024;padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;z-index:1}.dh strong{font-size:19px}.inner{padding:18px 24px 25px}input[type=search]{border:1px solid #42605f;border-radius:2px;background:#06171b;min-width:70px;padding:8px 12px;flex:1}#listing{min-height:45vh}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;color:var(--mint);font-weight:600}summary span{float:right;font:14px var(--mono);padding-top:6px}#listing button{display:grid;grid-template-columns:38px 1fr 65px;justify-items:start;width:100%;text-align:left;padding:8px 10px}#listing button.active{background:#193d3b;color:var(--gold)}#listing button:hover{background:#143439}#listing button span{font:14px var(--mono);color:#91b7b1}#viewer{width:min(980px,96vw)}video{display:block;width:100%;max-height:62dvh;background:#000}#viewer .inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}label.mini{cursor:pointer}#info{color:#b4ccca;font-size:14px;margin:0;padding:0 24px 22px}#viewer a{color:var(--mint)}video::cue{font-family:"Microsoft YaHei",sans-serif;font-size:95%;background-color:rgba(0,0,0,.8);color:white}
+@media(max-width:1000px){body{--edge:4.2vw}.brandnote,.sep{display:none}nav{gap:16px}article{gap:4%}.hero h1{font-size:7.6vw}.speaker{margin:22px 0 32px}h1{font-size:34px}.eyebrow{font-size:12px}.hero .row{gap:18px}.controls,figcaption{padding:12px 14px}#section{display:none}}
+@media(max-width:760px){header{height:58px}#brand{font-size:13px;letter-spacing:1px;gap:2px}#brand svg{width:27px}nav{gap:14px}nav button,nav a{gap:4px}nav .long,#full{display:none}#contents{padding:6px 9px}main{overscroll-behavior:contain}article{display:flex;flex-direction:column;gap:27px;align-items:stretch;justify-content:center;padding:29px 5.4vw 36px}.hero{justify-content:flex-start}.hero:after{background:linear-gradient(#06171a 0%,#06171aa8 36%,transparent 65%)}article.hero{padding:6vh 6vw 0;min-height:max(100%,590px)}.hero h1{font-size:clamp(43px,13vw,73px);margin:18px 0 12px}.subtitle{font-size:clamp(17px,4.6vw,23px)}.speaker{margin:18px 0 22px;font-size:14px}.speaker strong{font-size:16px}.hero .data{font-size:10px;bottom:14px}.hero small{font-size:12px}.primary{padding:10px 18px;gap:14px}.eyebrow{font-size:12px;gap:10px;letter-spacing:1.4px}h1{font-size:30px;margin:15px 0 18px}p,p.lead{font-size:16px;line-height:1.8;margin-bottom:14px}p.lead{font-size:17px}.refs{padding-top:4px}.counter{min-width:63px;font-size:12px}.counter b{font-size:17px}.bar{gap:2px}.bar button:before{height:3px}footer{height:calc(62px + env(safe-area-inset-bottom));padding:0 5vw env(safe-area-inset-bottom);gap:12px}footer .row{gap:14px}footer button{gap:5px}footer button span{display:none}.dh{padding:14px 15px}.dh strong{font-size:16px}.inner{padding:12px 15px}.flow{min-height:220px}.step{padding:11px 13px}.step:not(:last-child):after{left:21px}.qa{padding:14px}.qa p{font-size:15px}.qa .mini{padding:3px 9px}#listing button{grid-template-columns:27px 1fr 47px;font-size:14px}#listing button span{font-size:12px}.controls{font-size:13px}.mini{font-size:13px;padding:6px 10px}.diagram text{font-size:21px}.diagram text.mono{font-size:17px}.diagram text.mono[font-size="38"]{font-size:38px}.diagram text.mono[font-size="31"]{font-size:31px}}
+@media(min-width:761px) and (max-height:680px){header,footer{height:55px}article{padding-block:28px}article.hero{padding-block:38px}.hero h1{margin-block:10px 14px;font-size:64px}.speaker{margin:18px 0 24px}h1{font-size:31px;margin:16px 0}p.lead{font-size:18px}p{font-size:16px;margin-bottom:12px}.diagram{max-height:48vh}.controls,figcaption{padding-block:10px}}
+</style></head><body>
+<header><button id="brand" aria-label="回到封面"><svg viewBox="0 0 40 40" fill="none" stroke="#97e7d9" stroke-width="1.8"><path d="M2 13 20 3 38 13 20 23Z M2 20 20 30 38 20 M2 27 20 37 38 27"/><path fill="#ffd466" stroke="none" d="M13 13 20 9 27 13 20 17Z"/></svg>GDC 2022 <i class="sep"></i><span class="brandnote">编程专场</span></button>
+<nav><a id="pdf" target="_blank" rel="noopener" title="查看对应原始 PDF 页">原稿<span class="long"> PDF</span> ↗</a><button id="movie"><span data-icon="play"></span>录像<span class="long">对照</span></button><button id="contents"><span data-icon="list"></span>目录<span class="long">与搜索</span></button><button id="full" title="切换全屏" aria-label="切换全屏" data-icon="full"></button></nav></header>
+<main id="main"></main>
+<footer><button class="counter" id="count" title="打开目录"></button><span id="section"></span><div class="bar" id="bar"></div><div class="row"><button id="prev" aria-label="上一页"><i data-icon="left"></i><span>上一页</span></button><button id="nxt" aria-label="下一页"><span>下一页</span><i data-icon="right"></i></button></div></footer>
+<dialog id="toc"><div class="dh"><strong>目录</strong><input type="search" id="query" aria-label="搜索讲义" placeholder="搜页码、术语或正文"><button data-close aria-label="关闭目录" data-icon="close"></button></div><div id="listing" class="inner"></div></dialog>
+<dialog id="viewer"><div class="dh"><strong id="mTitle">录像对照</strong><button data-close aria-label="关闭录像" data-icon="close"></button></div><video id="vid" controls playsinline preload="metadata"></video><div class="inner"><button class="primary" id="jump"></button><label class="mini" tabindex="0">选本机录像<input type="file" id="mp4" accept="video/*" hidden></label><label class="mini" tabindex="0">选简中字幕<input type="file" id="srt" accept=".srt,.vtt" hidden></label><a href="https://www.gdcvault.com/play/1028093/Never-The-Same-Twice-Procedural" target="_blank" rel="noopener">GDC 原片 ↗</a></div><p id="info"></p></dialog>
+<script>
+'use strict';
+const P=[[0,"每次都不同","《死亡回归》的程序化世界布局","Ethan Watson · Housemarque","cover"],[20,"这一周，Housemarque 在讲什么？","同一款游戏，可以从叙事、特效、制作和编程四个角度拆开来看。","周一，Eevi Korhonen 参加叙事创新展示。同日，Sharman Jagadeesan 与 Risto Jankkila 分享粒子特效。周四，Harry Krueger 回顾游戏制作。","叙事创新/粒子与视觉特效/《死亡回归》的制作/程序化世界布局"],[75,"开局之后的五秒","当玩家已经能跑动，远处的世界可能还没准备好。","本场从编程和美术共同面对的问题切入。房间怎么拼？门后应该出现什么？同时有多少内容必须留在内存里？接下来沿着一次开局，逐步拆解这些决定。","boot"],[94,"讲者与背景","Ethan Watson 来自澳大利亚，演讲时在芬兰的 Housemarque 工作。","截至 2022 年，他有 19 年从业经历，大部分时间在做引擎开发。他也是配音演员，曾凭《STONE》获得 NAVGTR 喜剧类主角提名。","澳大利亚 → 芬兰/19 年游戏开发经历/引擎程序员 · 配音演员"],[141,"让死亡推动世界变化","《死亡回归》把高难度动作、心理叙事和循环结构放在一起。每次死亡都可能改变下一轮的路线。","团队手工制作每个房间，玩家却不会始终沿着一张预先画好的世界地图前进。关键问题是如何让这些房间在不同循环里重新组合。","atlas"],[176,"谁在搭建这套系统？","2018 年 Watson 加入前，团队已做出多项核心决定。Climax 和 Whitemoon Dreams 参与了技术与设计实现。","参与者包括 Toni Aaltonen、Kimmo Ala-Ojala、Ari Arnbjornson、Lauri Mäkinen、Henri Mustonen、Joonas Nätynki、Henri Reunanen、Jere Sanisalo、Matias Sundberg、Paul Wagner 和 Ethan Watson。","程序 · 系统能力/策划 · 流程规则/美术 · 空间与接缝/共同验证游玩体验"],[224,"从已有经验出发","团队在一部更早的作品里，已经试过用程序重新排列局部关卡。","这次要把实验扩展到整款游戏。俯视角作品验证了拼接方法，第三人称镜头又让远景、接缝和加载时机变得更显眼。","局部试验/扩大生成范围/重新处理视野与加载"],[232,"从战舰到整颗星球","2016 年的 PS4 双摇杆射击游戏《Alienation》，在战舰等少数区域采用了程序化布局。","做《死亡回归》时，团队想让这种变化贯穿整个世界。为了保留美术和关卡设计想要的空间感，他们试验了多种生成器原型。","atlas"],[271,"让房间脱离固定网格","房间大小、轮廓和摆放方向都可以自由设计，拼接时只需要满足两项关键要求。","美术手工勾出能包住整间房的体积，允许凹形。策划标出能安全对接的连接点。包围体既用于放置时检测重叠，也能辅助判断是否封锁房间并触发小头目战。","room"],[336,"让玩家五秒内动起来","PS5 的 SSD 改变了加载预算。团队先把起始房里足以播放过场、支持跑动的一小部分几何体放进“启动层”。","每个生态区都有固定起点。玩家可以操作以后，系统才需要准备其余布局。这个顺序让开局不必等待整个生态区加载完。","boot"],[405,"先远景，再补近处细节","布局确定后，先载入各房间的低细节代理，再为玩家附近的房间加载高精度网格体和玩法逻辑。","房间以外的地方也在视野里。运行时还得补上地形和植被，才能让分散的手工房间连成一个可信的世界。","boot"],[421,"为什么这个规模少见？","从《Pitfall!》《The Sentinel》到《百战天虫》和《暗黑破坏神》，程序化布局一直存在。","小团队常用它扩充可玩内容。在大型主机项目中，把整场体验建在变化的世界布局上，意味着叙事、敌人、远景和流送都得适应同一套规则。","局部玩法/完整游玩路线/叙事与技术共同适配"],[476,"带着问题看生成器","讲者原本安排了现场在线提问。演讲中途发现权限受限，最终改用现场麦克风。","阅读时可以先想一个问题。假如相同的输入每次得到相同输出，玩家为什么还会觉得世界在变化？第 95 页整理了现场的七组问答。","什么保持不变？/什么每局重选？/怎样复现这一局？"],[517,"生成器如何理解房间","离开画面，先看数据。生成器需要知道一间房占多少空间、有哪些出口、哪些位置能安排内容。","掌握房间描述之后，再区分两项职责。策划决定接下来需要什么房间，底层系统检查它在空间上放不放得下。","room"],[525,"一间房的最小定义","在 UE4 中，它由一个关卡和关联的子关卡组成。对生成器来说，它还需要包围体、连接点、定位点和提供元数据的 Actor。","起始房、藏宝室和重构器房可以只有一个接口。走廊通常有两个，战斗房至少三个。静态几何体与触发器可以直接摆放，敌人和宝物只预留位置。","room"],[580,"把关卡导出为描述数据","专用 Actor 从关卡中提取生成所需的元数据，写入一个小结构体，单独保存到文件。","关卡列表、子关卡列表和空间信息可以先交给布局逻辑。查询候选房间时，只要读这份描述数据，就能把布局决策和完整场景的加载分开。","关卡与子关卡/元数据 Actor/房间描述文件/生成器读取"],[591,"编辑器里的教学房","演示里蓝色的标记是连接点。镜头飞过的房间里，玩家会第一次遇到 Kerberon，并找到一把钥匙。","观察敌人的生成点和其他定位点。稍后还会回到同一个房间，分别看它怎样切换时代，以及地形怎样与它衔接。","room"],[635,"C++ 负责能力，蓝图编排规则","C++ 实现底层生成操作并提供接口。每个生态区的流程由策划在蓝图里组合。","团队考虑过专用脚本语言。策划更熟悉可视化工具，最终把定制逻辑放在蓝图，这让他们可以自己试验新的选房规则。","C++ 放置与检测/蓝图可调用接口/生态区的定制规则"],[665,"把蓝图缩小再看","局部节点排列整齐，缩小视图后却能看见庞大的逻辑网络。","策划可以维护这张图。真正的性能问题在于每次重试都得再走一遍相关逻辑。记住这个规模，后面再看一次生成失败的成本。","graph"],[709,"确定性让问题可以重现","在相同的生成器版本和数据下，给定相同输入，应当得到相同布局。","项目没有依赖 UE4 所有默认行为都可复现的假设。团队为蓝图补写了随机数等功能，让调试和每日挑战有可复现的基础。","seed"],[760,"随机种子只是输入之一","演讲时游戏已有七个生态区，各自有定制蓝图。每日挑战还有独立蓝图。","生成输入包括 32 位随机种子和一组玩法标记。标记采用 FName 数组，方便策划检查和修改。只记录一个整数并不能完整描述这次输入。","seed"],[821,"进度怎样改变选房规则？","蔓生废墟会根据玩家已经经历的事件，安排开场、寄生虫教学和房门钥匙。","FirstPlay 固定通往首个小头目的教学段。ParasiteIntro 记录过场是否已触发。HouseKeyFound 改变钥匙房允许出现的位置。切换标记查看规则。","flags"],[862,"放置、检测、回退","选出一间房并对接，测试它的包围体是否与已有房间重叠。通过就继续，失败就回到恢复点。","恢复点可能在上一间房，也可能在几间之前。达到失败上限就丢弃整张布局，从头再来。试着逐步放置，观察一次冲突怎样改变路线。","retry"],[907,"下一间房由谁选择？","第一个生态区蔓生废墟负责引导射击、回血等基础操作，因此需要最多的定制逻辑。","蓝图先进入一段小型教学脚本，按要求摆完相关房间，随后才返回常规生成流程。每个生态区都需要顾及节奏，例如中途要有商店。","教学脚本/回到常规选房/检查进度/中点商店"],[951,"用商店标记中点","脚本知道预计房间总数和当前进度，用它们决定什么时候插入商店。","在猩红废土，商店位于通向后半段的传送点之前。在深渊之痕，玩家离开商店后会跃入深坑，进入下半区。相同的节奏要求可以落在不同地形上。","上半段/商店 · 节奏中点/传送或跳入深坑/下半段"],[974,"住宅必须出现","这栋人类住宅承载关键剧情。生成器每次都得放入它，出现的位置则随玩家进度改变。","把“某个事件必须发生”与“它何时发生”分开。这样，叙事有保障，玩家仍然不能光靠记住上一局的路线找到它。","house"],[980,"第一次与下一次","首次游玩时，玩家会在商店前遇到住宅。之后的循环中，它甚至可能紧挨着起始房。","规则只限定可选区间。示意图展示两种满足要求的路线，后续循环并不保证住宅总在第二间。","house"],[1001,"把候选房间装进一副牌","不同种子可能连续挑出相似的房间。策划先手工编好几组候选房间，每一组就是一张模板牌。","同一生态区的所有模板组成一副牌。每次循环抽一张，用过的暂时拿走。全部抽完后才重新洗牌。抽牌控制的是候选集合，具体房间仍要经过布局检查。","deck"],[1060,"一项由策划完成的改进","牌组机制几乎没要求程序团队添加新代码。选房规则已经和放置、检测等技术实现分开了。","这也说明可视化脚本的价值。即使生成过程复杂，策划仍能自己调整跨局的变化节奏，而无需修改底层放置算法。","deck"],[1104,"要来几扇门吗？","进入讲者的“门推销”环节。先别急着看门长什么样，注意它对相邻空间做了什么。","有的门能打开，有的根本看不见，有的负责让你永远过不去。它们在生成器里却使用同一个抽象。","door"],[1112,"同一种接口，许多种门","团队最初拿连接点装门，后来一直沿用了这个名字。","接下来的例子沿用同一个示意框。观察哪些变化只影响外观，哪些改变通行条件，哪些用来封住没有邻居的出口。","door"],[1124,"标准外星门","有门框、有门扇、没有上锁，玩家可以正常通过。这是最直观的连接点表现。","房间对接时，门框周围的几何体要预留空间。否则即使接口坐标一致，旁边的墙和装饰也可能穿插。","door"],[1131,"没有门扇的门","省去开门动作，留下一个能直接通过的开口。","玩家看不见活动的门扇，系统照样需要一个位置，把房间两侧的几何体对齐，建立可通行的连接。","door"],[1139,"碎石门","有些出口没有接上任何房间。给它堵上碎石，就能把潜在的缺口变成可信的死路。","讲者把它叫作居家安防的终极方案。连自己都过不去，其他人又怎么闯进来？","door"],[1156,"同一个位置，不同的通行规则","某段流程要求它完全封闭，换个时间又希望玩家能进去。","这时可以保留同一处接口，让房间版本和玩法状态决定挡在玩家面前的是什么。","door"],[1164,"可以破坏的封堵","在另一个时间版本里，原来的阻挡物变成了可以破坏的门。","地点没换，条件换了。把物理位置和通过条件分开，关卡设计就能利用玩家对同一地点的记忆。","door"],[1168,"从封闭到通行","阻挡物被打破之后，空出来的通道才真正能够穿过。","这一步改变了玩家能否通过。底层的房间位置和对接关系仍然不变。","door"],[1175,"屏障门","这一次，阻挡通行的是能量屏障。与实体门相比，玩家看到的材质和反馈完全不同。","对接规则仍然可以复用。设计与美术只需在同一个接口上实现不同的通行条件和外观。","door"],[1184,"藏在沙地里的门","沙漠截图里几乎找不到门框。连接点就藏在手工地面与程序地形的交界处。","要把两部分混合到看不出接缝，必须让外面的地形准确贴近房间边缘。第 76 页会解释怎样约束顶点。","door"],[1204,"那颗球也算门吗？","讲者看到悬浮的球，问观众这是什么。有人喊了声“球”，他索性接受了这个解释。","这页是演讲的视觉笑点。判断一个对象是不是房间连接点，要看它在布局数据里承担什么职责，光看外形并不够。","door"],[1220,"“门”真正指的是连接点","名称沿用了最早的用途。碎石门负责封住悬空出口，项目里它的蓝图名长达 BP_RandomBlockedDoorWall_FakeRoomSmall。","接口周边的网格体必须避免重叠和渲染瑕疵。在没有显眼门框的沙漠里，还要把两种来源的地面自然接在一起。","door"],[1270,"布局完成后再决定掉落","战利品、回血道具等放置工作由策划控制，在空间布局结束后单独运行。","生成点可以替换一个物件。如果要连植被、陷阱分布和环境几何体都一起换，就需要更大粒度的开关。","确定房间布局/解析定位点/放置物品与遭遇/切换成组环境内容"],[1297,"子关卡选择器","加载系统遍历一间房的每个子关卡，调用一个可重写的判断函数。默认返回 true，即本局加载。","房间可以覆写这个判断，按条件选择内容。布局保持可复现，生成器也无需了解每间房里所有可能的子关卡组合。","layers"],[1346,"把常用变体做成参数","特殊敌人、奖励房开关、危险机关分布，乃至生态区的时代版本，都可以由子关卡选择器控制。","常用逻辑做成可配置参数后，策划改设置就能得到新组合，连新的蓝图逻辑都不必写。","layers"],[1372,"教学房的第一种面貌","玩家第一次进入教学房时，会遇到挥动触手的 Kerberon。","记住房间的出入口和大致轮廓。它们构成可复用的空间骨架。当前选择器还启用了这一时期的环境、植被和敌人。","layers"],[1387,"同一间房，换一个时代","游戏过半后，玩家可能再次踏入这间房，遇到的却是机器人。","环境参数、植被和几何细节都换了。加载不同的子关卡组合，就能在同一布局上呈现另一种时间背景。","layers"],[1413,"把世界装进内存","布局确定了房间在哪里。流送系统接着决定哪些房间现在必须可交互，哪些只需要保留轮廓。","要同时照顾脚下、远景、传送目的地和意外跌落时的返回点，光追踪玩家当前位置并不够。","stream"],[1418,"拼接不靠网格，流送却可以","UE4 的世界构成工具依赖设计时固定的地块。团队另写了网格流送管理器，保留引擎底层的实际加载机制。","一个网格单元远小于多数房间。用轴对齐包围盒 AABB 把房间登记到覆盖到的格子上，再让一个或多个流送体积查询需要的房间。","stream"],[1473,"先加引用，再减引用","流送体积移动时，先处理新进入的格子，随后处理离开的格子。每个房间保存自己的引用计数。","如果新旧单元同时包含同一间房，先加后减可以避免计数短暂归零。只有真正需要改变加载状态时，才向引擎流送器提交请求。","ref"],[1507,"让整个团队都能读懂流送状态","程序员能读调用栈，关卡策划和美术更需要一张能直接说明状态的地图。Watson 用 Dear ImGui 制作了调试界面。","绿色房间已加载完整细节，可以交互。青色房间仅有低精度代理。颜色足以让使用者先判断问题发生在哪儿。","stream"],[1571,"调试界面也要能改状态","选中房间，面板会列出细节，并允许手工覆盖它的加载状态。","一位玩法程序员用这些开关反复测试自己的功能。直接控制加载顺序，比跑遍地图碰运气更可靠，也让团队减少了对流送系统作者的依赖。","stream"],[1622,"给传送目的地也放一个流送体积","调试图中，黄色包围盒标记房间，白色体积标记流送需求。它们的空间关系改变时，引用随之变化。","传送前预载目的地，同时适当缩小当前位置的加载范围。两边距离要一起调，既要腾出空间，又不能让玩家看见世界的空洞。","stream"],[1680,"记住最后一次安全落脚的位置","在废弃城堡，玩家可能很久没有落地，已经飞过半张地图。此时跌入深坑，之前的落脚点可能早已被卸载。","在最后一个安全位置保留一个边长 1 米的立方体流送体积。即使玩家远去，恢复时需要的那块区域仍然可用。","stream"],[1709,"终于，轮到代码了","问题很具体。给定位置和半径，怎样返回附近所有符合指定类型的 Actor，并确保每个实例只出现一次？","一个对象可能横跨多个格子，可能已经被回收，也可能类型不符。调用方最好只看见一条清晰的遍历语句。","code"],[1726,"用范围组织空间查询","项目当时的编译器不支持 C++20。Watson 熟悉 D 语言里的范围，于是先用迭代器实现了一套类似的查询接口。","每层迭代器都要保留状态。多个范围嵌套后对象容易变得笨重，所以团队希望未来迁移到标准库，同时让调用方保持不变。","索引范围/映射与展平/类型转换与过滤/遍历有效结果"],[1796,"先读懂符号，再读代码","原稿此页是代码演示的换页提示。下一页用的是项目内部命名，部分术语来自 D 语言。","把竖线看成数据传递方向。Map 逐个转换，Join 把多组结果摊平，Filter 保留满足条件的元素，Unique 负责去重。","Map · 逐个转换/Join · 展平/Filter · 筛选/Unique · 去重"],[1806,"从格子索引到 Actor","IndexRangeBox 生成索引。每个索引映射到单元内的对象数组，Join 把数组串成单个范围。","找到注册者后排除查询对象自身，再转换成指定的 Actor 类型。目标可能已被回收或类型不对，所以空指针是正常结果，过滤掉即可。","code"],[1868,"一个 Actor 只能返回一次","一个跨格的对象会在多个单元的数组里出现。即使过滤完空指针，结果中依然可能有重复项。","最后一步按实例身份去重。示意中的 A 跨了两格，合并后出现两次，调用者只应处理它一次。","单元 01 ｜ A、B/单元 02 ｜ A、C/展平 ｜ A、B、A、C/去重 ｜ A、B、C"],[1881,"调用端只写一个循环","索引遍历、类型转换、过滤和去重都封装在查询内部。使用者只处理符合要求的对象。","这也解决了项目里一部分内存分配问题。以后调整内部实现，只要返回范围的语义保持一致，使用它的玩法代码就可以不动。","code"],[1904,"迁移到 C++20 时改哪里？","讲者用 transform 对应项目里的 Map，展示如何保留原有查询结构，再逐步切换到标准范围接口。","这里展示的是迁移思路。原稿末尾的 Unique 表达跨格全局去重的需求，不能照抄为 C++20 标准库中的同名视图。实际实现仍要保证按实例去重。","code"],[1931,"从网格想到空间哈希","从查询接口看，这张空间网格相当于一张特化的哈希表。位置决定要访问哪些桶，桶里装着候选对象。","空间哈希早已存在。这个视角提醒团队，除了用 SIMD 加速查找，也可以重新审视索引结构、候选数量和查询算法。","空间位置/定位网格单元/获取候选对象/按类型与实例筛选"],[1965,"房间可以复用，实例名必须唯一","破碎荒原的几条支路，终点使用同一房间的不同实例。UE4 能实例化多个关卡，但项目遇到的流送逻辑按名称匹配状态。","请求载入第二个实例，流送器可能一直等着第一个未加载的实例。注册时给每个实例一个唯一名称，就能避免等待卡死，无需修改引擎。","同一关卡资产/支路 A → Room_01/支路 B → Room_02/支路 C → Room_03"],[2033,"远处只留一个房间的轮廓","为整个房间生成低细节代理网格体，远处只保留代理。玩家接近时，切换到完整关卡。","UE4 自带的方案依赖世界构成工具。团队复用了相关代码，让自制流送器也能管理这些 LOD 代理。","lod"],[2074,"体素化的时间与显存成本","默认流程先把网格体体素化，再生成新的网格体与材质。PS5 项目的高面数输入让烘焙耗时和显存压力都很大。","即使主动释放资源、执行垃圾回收，团队在 Commandlet 模式下仍遇到显存滞留。为了让构建集群按时完成任务，只好降低烘焙质量。","高面数源模型/体素化/重建网格体与材质/烘焙时间与显存预算"],[2127,"低质量代理哪里最容易露馅？","雾和环境特效能掩盖许多简化痕迹，但清晰的建筑轮廓会把误差放大。","尤其当直边没有和体素网格的坐标轴对齐时，低分辨率采样会把斜线切成台阶。对照两种示意轮廓，观察经简化的边缘。","lod"],[2157,"改用 Houdini 生成代理","场景团队本来就在用 Houdini。技术美术用一天时间试出新流程，在面数接近的情况下显著改善了轮廓。","复用原材质有助于保持观感一致，也会带来额外成本。方案出现得晚，团队优先替换了对画面影响最大的区域。","lod"],[2206,"同一栋建筑，两种轮廓","讲者回到先前的失败案例，展示 Houdini 重做的版本。边缘更接近原始几何体，切换时的形变就不那么抢眼。","他开玩笑说，这个版本的 LOD 可以带回家见父母了。对制作流程的教训很明确，关键远景要尽早用实际资产验证。","lod"],[2223,"几何体之外，还差网格贴花","团队把按特定方式制作的网格体投影到平面上，再把这些贴花分布到环境表面。","这样可以用一组可复用的局部细节打破重复感，让不同建筑看起来像是分别建模的。只处理简化网格，仍然会漏掉这一层信息。","表面细节网格/投影至平面/放置网格贴花/打破重复感"],[2246,"远看似乎没问题","沙尘和雾让远处的建筑看上去足够完整。单独看远景，很难发现代理少了哪些细节。","验证 LOD 时还要沿玩家可能经过的路线向前移动，观察由代理切换到完整关卡的那一刻。","lod"],[2254,"切换瞬间，细节突然出现","当完整房间载入，建筑表面多了一批远景中没有的局部结构。","轮廓已经接近，突变却仍然明显。继续放大局部，才能分清差异来自几何简化还是来自未进入代理的附加层。","lod"],[2264,"找出遗漏的那一层","放大一看，跳出来的正是网格贴花。项目剩下的时间不足以在 Houdini 流程里重新实现整套贴花处理。","团队已经有一种能跨越远近切换的常驻机制。把这些贴花放进去，就能让同一份细节同时服务远景和近景。","远处缺少贴花/近处瞬间出现/把同一份贴花留在内存"],[2278,"NeverLOD 到底是什么？","这是一种随低精度代理一起加载、之后持续留在内存的子关卡。其他内容远近切换时，它不参与卸载。","雾只保留一份模拟，避免切换时跳变。传送台需要随时能在地图上定位。网格贴花则借此保持远近一致。用“常驻区块”更容易理解这三种用途。","persist"],[2344,"哪些内容值得常驻？","这里是原稿预留的问答停顿。可以用上一页的三个例子，检验自己是否理解了常驻的理由。","如果切换会重置模拟、让远处目标无法被选择，或造成明显跳变，就值得单独评估。常驻会持续占用内存，仍要控制范围。","persist"],[2350,"补上房间之间的世界","房间已经能按需载入，远处也有代理。站在开阔地带，房间之间还缺少连续的地表和环境物件。","五秒开局的最后两部分，就是按本局布局调整地形，再在空白区域分布植被或其他物件。","land"],[2360,"让地形适应每一局","房间位置改变，地面也要能在运行时改变。团队为此编写了自己的地形系统。","猩红废土是最明显的例子。在到达悬崖之前，主路以外的大片沙漠，主要由这套系统铺出来。","land"],[2396,"贴到边界为止","讲者在未来版本的教学房里关闭 LOD 并卸载房间。地形仍然留在原处，已经抬高到能接住房间底部的位置。","约束来自手工制作的包围体。外部地形顶点可以贴近边界，不能进入房间内部。这样外面看不到裂缝，里面也不会有地面穿出。","land"],[2438,"先铺满，再清除重叠","在地形上分布植被，随后删掉所有与房间体积重叠的实例。","这个过程只需要知道哪些地方适合放、哪些地方必须腾空。团队沿用了最初的名字，叫它“树木生成器”。","land"],[2461,"连摩天大楼也叫树","在另一种环境里，同样的分布逻辑可以摆放远处的高楼。讲者打趣说，把现实里的高楼改叫“树”，恐怕比改游戏代码的命名还容易。","可复用的核心是空间分布与排除规则。换掉实例资产，就能让这套机制承担别的环境制作任务。","land"],[2482,"重新走一遍这五秒","先加载启动层，让玩家能动。再准备布局和所有房间的远景代理，补齐近处玩法、地形与环境实例。","这个顺序描述了系统的依赖关系。至于最费时的布局计算究竟在哪里执行，讲者把答案留到了下一页。","boot"],[2499,"“每次都不同”是真的吗？","讲者承认，演讲标题说得太满了。即便种子很多、房间变化丰富，两个人依然可能遇见同一套布局。","先把两个问题分开。随机数是用来现场构造世界，还是用来选择一套已经成功生成的世界？","pool"],[2522,"谁和谁玩到了同一张图？","一个人连续两次遇到同一布局，或者你和指定的朋友恰好撞图，概率都可能很小。","把问题改为“满场听众中有没有任意两个人撞图”，可比较的配对就多得多。这里讨论的是概率直觉，演讲没有公布实际撞图率。","同一玩家的两局/指定的两位朋友/全场任意两人/配对数量随人数增加"],[2549,"容错也有成本","放错房间就回退，错得太多就重开。单次操作容易理解，整张布局的完成时间却很难预测。","第一生态区的房间容易把路径带回已有区域。接近直角的转弯反复出现，后续房间不断撞上前面已经放好的房间。","retry"],[2565,"第 31 次成功，已经算快了","录像中的一个顺利案例尝试了 31 次，花了几秒。另一些输入等上 30 秒、1 分钟甚至 2 分钟也未必成功。","每次重试还要重新运行蓝图。起始房的门迟迟打不开，玩家会感到等待，开发中的测试和迭代也同样被拖慢。","retry"],[2626,"怎样保住已经做好的内容？","重写生成器意味着推翻大量既有工作。团队转而思考，能否把耗时不可预测的部分移出玩家开局的关键路径。","只要先把成功的结果保存起来，失败和重试就可以留在制作阶段。玩家运行游戏时只取已经验证能用的结果。","生成候选/丢弃失败结果/保存成功结果/运行时从中抽取"],[2637,"离线生成，运行时抽取","按生态区、实际可达的玩法标记组合和牌组配置分组。每组预先生成约一千套或更多成功布局，序列化后写入磁盘。","本局的进度先确定候选池，随机数再决定取哪一份布局。图中的少量候选只用来说明抽取过程。","pool"],[2659,"最复杂的区有多少种组合？","蔓生废墟要负责引入多种机制，看起来最有可能造成组合爆炸。","实际统计整个战役能到达的状态后，只需覆盖 15 种玩法标记组合，另有一个每日挑战的特殊配置。关键是列出能发生的状态，而非枚举所有理论组合。","蔓生废墟/战役 · 15 种可达组合/每日挑战 · 单独配置"],[2682,"回响废墟的例子","后半段生态区的教学负担更小。回响废墟对应第一个生态区的另一个时间版本。","初次进入时，角色带伤，需要先恢复生命。完成这一段之后，就可以交给常规生成流程，因此实际需要区分的配置很少。","首次抵达/受伤与治疗引导/记录已完成状态/常规流程"],[2710,"用约 3 GB 换取稳定开局","发售版在玩家机器上从预生成池抽取房间布局。现场运行的随机选择和后续环境处理依然存在。","布局数据占用约 3 GB 磁盘空间。代价换来的是，开局无需等待一次可能反复失败的完整生成过程。这也解释了为什么不同玩家有机会撞图。","pool"],[2753,"把布局当作可保存的数据","将布局附在崩溃转储中，就能减少输入变化对复现的影响。固定布局还能跨版本测试，核对生成器是否保持确定性。","讲者还提出一种设想。每日挑战若直接下发布局，连续十个奖励竞技场这样的特殊设计便可能无需更新生成脚本。这属于未来思路。","崩溃复现/固定测试场景/跨构建一致性/设想 · 下发定制挑战"],[2807,"如果重新做一次","保留设计自由度、控制生成时间、让失败可复现，这三件事必须一起考虑。","最后的复盘涉及四层决定。如何约束布局，哪些信息可以改变结果，什么粒度适合加载，以及能否假定玩家总在同一处开始。","空间约束/确定性/流送粒度/挂起与恢复"],[2817,"尽量在放置之前排除错误","合理约束可以让生成器提早避开死路，也更有机会支持回环和可控的空间重叠。","讲者建议分析路线模式，结合自动化测试，在设计阶段提前发现缺失的房间尺寸。同样的分析还要考虑高度，把二维约束扩展到三维空间。","retry"],[2865,"保护确定性","当时哪怕只挪动一间房里的一个 Actor，同一个种子也可能在下一个构建版本生成另一张图。","从空间布局的角度看，真正应该影响放置的主要是包围体和连接点。减少无关数据对生成的影响，再把实际布局保存下来，排查跨版本问题就容易得多。","seed"],[2901,"按房间组织玩法，按小块加载美术","对以整间房为单位的流送器来说，衣柜大小和加拿大大小的房间都只是一个加载请求。","更理想的制作方式是把静态网格体、灯光等拆成独立小块，玩法逻辑单放一个子关卡。这样房间仍是设计单位，近处细节能更快载入，内存峰值也更可控。","静态网格体与灯光 → 小块/玩法逻辑 → 独立子关卡/按需载入局部细节/保留整间房的玩法语义"],[2961,"预制体与启动层的边界","团队把关卡当作可序列化的巨型 Actor 容器。专门的预制体容器会更便于管理生成对象池等内容。","另一个教训是启动层依赖固定起点。加入挂起与恢复后，玩家可以从任何地点回来，不能预判视野。为了不让远景露空，恢复游戏可能超过五秒。","固定起始房 → 启动层/任意存档点 → 视野未知/等周围世界准备好/恢复可能超过五秒"],[3033,"现场问答","演讲结束后，现场观众围绕移动方式、生成器重构、空间重叠和关卡制作提出了七组问题。","选择问题查看中文回答要点。点击“对照录像”可跳到这轮提问的开头，方便回到录像核对细节。","qa"],[3638,"谢谢，下一轮见","《死亡回归》把手工房间、脚本规则和离线验证组合起来，把不确定的重试时间留在制作阶段。","原讲者 Ethan Watson，Housemarque。GDC 2022 编程专场。本站为非官方中文重构，逐页提炼演讲与备注，示意图重新绘制。原讲义与录像归各自权利人所有。","atlas"]],QA=[[3051,"钩爪和传送会破坏布局吗？","废弃城堡的部分连接点只参与布局。玩家可以用钩爪跨房间移动。流送体积负责把目标区域准备好，因而移动路线不必被门框限制。"],[3129,"生成器该重写，还是继续修补？","团队一直在讨论。现有办法能做出成品，但仍有明显局限。演讲时尚未决定要不要重写，也没有关于策划工作流变化的定论。"],[3214,"流程上相距很远的房间能重叠吗？","图上重叠的小型奖励房实际上位于更低的高度，有自己的根连接点。讲者曾提议分开定义可通行体积和几何体积，只允许后者重叠。这个设想没有进入发售版。"],[3338,"子关卡移动和光照怎么处理？","从描述文件读出关卡列表，让各个子关卡按普通关卡处理，统一应用房间的变换。光照结合部分预烘焙与动态全局光照。动态光源会持续更新 GI 网格。"],[3407,"能用图结构修复冲突布局吗？","观众建议保留房间之间的连接关系，挪动一部分房间来解决冲突。团队近期讨论过这种办法，尚无具体实现可以公布。"],[3445,"试玩怎样影响敌人分布和布局？","敌人另行生成。策划参考主路房间进度和各区允许的敌人组合，调整种类和数量。试玩主要改善战斗与弹幕体验，较少改变世界布局生成器。"],[3592,"怎么保证某些事件的最低出现次数？","观众关心能否在预生成前控制房间、物件和遭遇的频次。团队没有单独开发专用工具，策划在蓝图中实现了这些规则。"]],offline=location.protocol==='file:',subText='';
+const sections=[[1,'开场与团队'],[8,'五秒开局'],[14,'房间与生成器'],[30,'门与房间变体'],[47,'关卡流送'],[54,'范围与实例'],[63,'远景与常驻层'],[74,'地形与植被'],[80,'离线布局池'],[90,'开发复盘'],[95,'问答与致谢']];
+const paths={list:'M3 5h18M3 12h18M3 19h18',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',play:'M5 3l15 9-15 9z',right:'M3 12h17m-7-7 7 7-7 7',left:'M21 12H4m7-7-7 7 7 7',close:'M5 5l14 14M19 5L5 19'};
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),ico=(k)=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="'+paths[k]+'"/></svg>',time=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60)), pdfURL=offline?'Never-The-Same-Twice.pdf':'https://media.gdcvault.com/GDC+2022/Speaker+Slides/Never+The+Same_Watson_Ethan.pdf';
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=ico(e.dataset.icon));
+let pg=1,step=0,state=0,sec=0;
+const M='#90e7d7',Y='#ffda79',D='#85b8b6',R='#ff9677';
+
+
+function paint(){
+ const c=$('terrain');if(!c)return;
+ const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2),mob=W<=760;
+ c.width=W*d;c.height=H*d;
+ const g=c.getContext('2d');g.scale(d,d);
+ const ox=W*(mob?.54:.735),oy=mob?H*.755:H*.505,scale=mob?Math.min(W/605,H*.46/410):Math.min(W/1260,H/600)*.97;
+ let bg=g.createRadialGradient(ox,oy,0,ox,oy,Math.max(W,H)*.64);
+ bg.addColorStop(0,'#1d5356');bg.addColorStop(.4,'#0b3036');bg.addColorStop(1,'#061619');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const path=(xy,col,width=1,fill)=>{g.beginPath();xy.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(fill){g.closePath();g.fillStyle=fill;g.fill()}g.strokeStyle=col;g.lineWidth=width;g.stroke()};
+ g.translate(ox,oy);g.scale(scale,scale);
+ const sin=Math.sin,cos=Math.cos;
+ let seed=123,rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+ for(let j=0;j<7000;j++){g.fillStyle=rnd()>.5?'#dfffff18':'#09121129';g.fillRect(rnd()*1400-780,rnd()*1200-600,1.4,1.4)}
+ for(let j=1;j<91;j++){let a=[];
+  for(let i=0;i<=335;i++){let t=i/335*Math.PI*2,r=22+j*5.8+sin(t*3+j*.04)*j*1.03+sin(t*7-.013*j)*j*.35+sin(13*t+sin(j/14)*3)*5+sin(21*t-j*.1)*1.25;
+   let x=cos(t)*r,y=sin(t)*r;
+   a.push([x*1.14+y*.32+23*sin(y/60)+68,y*.93+24*sin(x/38)+14*cos(y/36)-40])}
+  path(a,j%6?'#7fe3d32a':'#9ff9e64c',j%6?.72:1.15)
+ }
+ for(let i=-14;i<=14;i++){path([[-660,i*48-310],[660,i*48+350]],'#a6e9d41e',.7);path([[-660,i*48+350],[660,i*48-310]],'#a6e9d41e',.7)}
+ const circle=(x,y,r,color,w=1,fill)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(fill){g.fillStyle=fill;g.fill()}g.strokeStyle=color;g.lineWidth=w;g.stroke()};
+ g.setLineDash([2,6]);circle(0,0,258,'#bcfff78a');g.setLineDash([]);
+ for(let i=0;i<120;i++){let t=i*Math.PI/60;path([[cos(t)*264,sin(t)*264],[cos(t)*(i%5?267:273),sin(t)*(i%5?267:273)]],i%5?'#9fdbce5c':'#d2fff4b8',1)}
+ const iso=(x,y,h=0)=>[(x-y)*.92,(x+y)*.46-h];
+ function block(x,y,w,b,h,ac=false){
+  let cut=Math.min(w,b)*.18;
+  let v=[[x+cut,y],[x+w-cut,y],[x+w,y+cut],[x+w,y+b-cut],[x+w-cut,y+b],[x+cut,y+b],[x,y+b-cut],[x,y+cut]];
+  const edge=ac?'#ffde80':'#9be7da',base=ac?'#42391c':'#123a42';
+  for(let n=0;n<v.length;n++){
+   let [ax,ay]=v[n],[bx,by]=v[(n+1)%v.length];
+   if(by-ay<bx-ax)continue;
+   path([iso(ax,ay,h),iso(bx,by,h),iso(bx,by,-18),iso(ax,ay,-18)],ac?'#fdd27588':'#77cfc68c',1,ac?(n===2?'#80632c':'#544325'):(n===2?'#0c242b':'#11343c'));
+   for(let f=.1;f<.97;f+=.105){let xx=ax+(bx-ax)*f,yy=ay+(by-ay)*f;path([iso(xx,yy,h-2),iso(xx,yy,-16)],'#b1f1e22e',.65)}
+  }
+  path(v.map(p=>iso(...p,h)),edge,1.6,base);
+  const inner=(scale,z=h)=>v.map(([a,b1])=>iso(x+w/2+(a-x-w/2)*scale,y+b/2+(b1-y-b/2)*scale,z));
+  path(inner(.84),ac?'#ffda79a0':'#71c9bdbb',.9,ac?'#685225':'#20575b');
+  path(inner(.61),ac?'#ffda79c0':'#7fe4d5aa',.85,ac?'#927334':'#184448');
+  let [cx,cy]=iso(x+w/2,y+b/2,h);circle(cx,cy,2.7,edge,1,edge);
+  if(ac){g.shadowColor=Y;g.shadowBlur=10;path([[cx,cy],[cx,cy-97]],Y,1.6);circle(cx,cy-97,4,Y,1,Y);g.shadowBlur=0;circle(cx,cy-97,11,'#ffda79bb')}
+ }
+ const B=[[-196,-56,63,77,7],[-94,-164,74,72,12],[22,-184,77,75,14],[-89,-59,77,86,25],[20,-72,100,106,43],[148,-70,58,65,16],[-99,63,110,82,19],[48,72,83,80,16],[145,25,68,70,28],[159,122,59,67,13]];
+ const mid=i=>[B[i][0]+B[i][2]*.5,B[i][1]+B[i][3]*.5];
+ [[0,3],[1,3],[1,2],[3,4],[2,4],[4,5],[3,6],[6,7],[4,7],[5,8],[8,9]].forEach(([i,j])=>{
+  let xy=[iso(...mid(i),0),iso(...mid(j),0)];path(xy,'#8bd8c9',14);path(xy,'#123b43',12);g.setLineDash([2,4]);path(xy,'#ffdc7f',1.5);g.setLineDash([])});
+ B.map((v,i)=>[v,i]).sort((a,b)=>a[0][0]+a[0][1]-b[0][0]-b[0][1]).forEach(([v,i])=>block(...v,i===4));
+ g.font='13px Consolas,monospace';g.fillStyle=Y;let [cx,cy]=iso(...mid(4),43);g.fillText('05  /  10',cx+20,cy-94);
+ if(!mob){g.fillStyle='#a9dcd4';g.fillText('X  032.75',-269,177);g.fillText('Y  014.50',-269,196);g.fillText('N',-3,-285)}
+}
+window.addEventListener('resize',()=>{if(pg===1)paint()});
+
+
+const line=(x,y,x2,y2,c=D,w=2,d='')=>`<path d="M${x} ${y}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`,
+ box=(x,y,w,h,c=D,f='#0f3035',r=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="1.65"/>`,
+ circ=(x,y,r,c=M,f='#153b3d',w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`,
+ txt=(x,y,s,c='#e2f6ef',sz=19,mono=false)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" class="${mono?'mono':''}" text-anchor="middle" dominant-baseline="central">${s}</text>`,
+ path=(d,f='#133e41',c=M,w=2)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`,
+ btn=(s,n,active=false)=>`<button class="mini ${active?'on':''}" data-step="${n}">${s}</button>`,
+ loop=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+ pick=(arr)=>arr.map((s,i)=>btn(s,i,i===step)).join(''),
+ flow=arr=>'<div class="flow">'+arr.map((s,i)=>`<div class="step"><span>${pad(i+1)}</span>${s}</div>`).join('')+'</div>';
+function diagram(kind){
+ let v='',title='流程示意',caption='',buttons='',body='',k=step;
+ const cycle=(arr,action='下一步')=>{caption=arr[k%arr.length];buttons=btn(action,(k+1)%arr.length)};
+ if(kind.includes('/'))body=flow(kind.split('/'));
+ else if(kind==='boot'){
+ title='开局顺序 · 非等比例时间轴';
+ let arr=['启动层','开放操作','准备布局','远景代理','近处细节','连续地形','环境实例'];
+ v=line(55,160,505,160,'#578582',3)+line(55,160,55+k*75,160,Y,3);
+ arr.forEach((s,i)=>{let x=55+i*75,b=i%2?230:90;v+=line(x,160,x,b+(i%2?-18:18),i<=k?Y:D,1)+circ(x,160,i===k?20:14,i<=k?Y:D,i===k?Y:'#0b262b')+txt(x,160,i+1,i===k?'#102426':M,16,true)+txt(x,b,s,i===k?Y:M)});
+ cycle(['先载入起点的必要几何体','现在玩家已经可以移动','发售版从布局池抽取','所有房间先提供远景','周围房间加载交互逻辑','补齐相邻房间之间的地面','剔除侵入房间的实例'],k===6?'从头演示':'下一步')
+ }else if(kind==='room'){
+ title='房间描述 · 俯视图';
+ v=path('M140 46H358V93H435V243H312V288H140Z','#184346')+path('M165 68H334V118H407V218H285V264H165Z','#0b252b','#568f86')+box(139,150,32,35,Y,'#7e6532')+box(402,150,33,35,Y,'#7e6532')+box(220,259,34,29,Y,'#7e6532');
+ [[212,129],[255,173],[330,164],[208,207]].forEach(([x,y])=>{v+=circ(x,y,8,M,'none')+line(x-12,y,x+12,y,M,1)+line(x,y-12,x,y+12,M,1)});
+ v+=line(60,168,135,168,Y)+txt(72,141,'连接点',Y)+line(330,164,277,109)+txt(271,93,'定位点',M)+line(352,45,411,45,M)+txt(458,45,'包围体',M);caption='示例 · 三个接口的战斗房'
+ }else if(['graph','atlas','stream','seed'].includes(kind)){
+ let stream=kind==='stream',seed=kind==='seed'; title=stream?'流送范围 · 俯视图':seed?'相同输入，重现布局':kind==='graph'?'分支逻辑 · 结构示意':'房间拓扑示意';
+ let pts=[[79,176],[169,176],[169,82],[273,82],[387,82],[287,185],[381,185],[478,185],[190,261],[381,261]];
+ if(!stream&&k%2)pts=[[79,176],[169,176],[169,82],[273,82],[387,82],[278,176],[387,176],[476,93],[171,261],[278,261]];
+ let links=[[0,1],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7],[1,8],[6,9]];
+ if(k%2&&!stream)links=[[0,1],[1,2],[2,3],[3,4],[1,5],[5,6],[4,7],[1,8],[8,9]];
+ if(stream)v+=loop(18,i=>line(25+i*30,21,25+i*30,310,'#33605f',.8))+loop(10,i=>line(25,22+30*i,535,22+30*i,'#33605f',.8));
+ links.forEach(([a,b])=>{v+=line(...pts[a],...pts[b],D,5)});
+ let p=stream?(k===1?[5,6,7,9]:k===2?[1,2,3,5,7]:k===3?[0,5,6,7,9]:[1,2,3,5]):[5];
+ pts.forEach(([x,y],i)=>{
+ let h=p.includes(i),a=h?(stream?'#abf894':Y):M;
+ v+=box(x-31,y-21,62,42,a,h?(stream?'#315b39':'#654e25'):'#103941',3)+txt(x,y,pad(i+1),a,19,true)});
+ if(stream){v+=box(k===1||k===3?301:124,k===1||k===3?142:49,k===1||k===3?216:182,k===1||k===3?143:164,'#f4ffff','none');if(k===2)v+=box(440,155,76,59,'white','none');if(k===3)v+=box(49,146,18,18,Y,'none')+txt(77,128,'落脚点',Y);buttons=pick(['起点','移动后','传送点','落脚点']);caption=k===3?'黄色小框维持对安全房间的引用':'绿 · 完整房间　青 · 远景代理'}
+ else if(seed){buttons=pick(['种子 42','种子 57']);caption='示例 · 切回同一种子复现路线'}
+ else{buttons=btn('换一条路线',1-k);caption='概念图 · 不代表实际游戏地图'}
+ }else if(kind==='flags'||kind==='house'){
+ const flags=kind==='flags';title=flags?'玩法标记与放置条件':'路线中的住宅';
+ if(flags){let a=[['FirstPlay','首次进入','固定教学段','首次结束后','按常规规则选房'],['ParasiteIntro','还没看过场','教学房彼此相邻','已经看过','跳过强制教学'],['HouseKeyFound','未取得钥匙','安排在路径末段','已经取得','在区内随机选址']][k];
+ v=txt(280,52,a[0],Y,25,true)+line(280,80,280,111)+line(147,111,413,111)+loop(2,i=>line(147+266*i,111,147+266*i,149)+box(30+266*i,148,235,112,M)+txt(147+i*266,183,a[i*2+1],D)+txt(147+i*266,224,a[i*2+2],Y));buttons=pick(['首次游玩','寄生虫','房门钥匙']);caption='切换进度条件'}
+ else{v=loop(2,j=>txt(85,90+140*j,j?'后续':'首次',D)+line(137,90+140*j,495,90+140*j)+loop(6,i=>{let x=140+i*70,y=90+140*j,s=i===0?'起':i===3?'店':i===(j?1:2)?'宅':'·';return circ(x,y,24,s==='宅'?Y:M,s==='宅'?'#6b5425':'#123136')+txt(x,y,s,s==='宅'?Y:M)}));caption='起 · 起始房　宅 · 住宅　店 · 商店'}
+ }else if(kind==='retry'){
+ title='重叠检测与恢复点';let clash=k===1;
+ v=box(52,62,138,87,M)+box(224,62,135,87,M)+line(190,107,224,107,M,7)+box(224,191,135,84,Y,'#514324')+line(293,149,293,191,M,7)+txt(122,105,'A',M,24,true)+txt(291,105,'B',M,24,true)+txt(291,234,'C',Y,24,true);
+ if(clash)v+=box(82,123,126,150,R,'#fe815339')+box(82,123,108,26,R,'#f2805e87')+txt(143,202,'D ×',R,26,true)+line(208,234,224,234,R,7);
+ if(k===3)v+=box(401,184,109,92,M)+txt(455,231,'D ✓',M,22,true)+line(359,233,401,233,M,7);
+ if(k===2)v+=circ(291,231,58,Y,'none')+txt(438,233,'回退到 C',Y);
+ cycle(['已放置 A、B、C','D 与 A 重叠，放置失败','撤销 D，返回恢复点','更换接口后，检测通过'],['尝试放置','回退','换方向重试','重新演示'][k])
+ }else if(kind==='deck'){
+ title='模板牌组 · 三张牌示例';let r=k%3,order=k<3?[0,1,2]:[2,0,1];v=loop(3,i=>{let x=54+i*157,s=order[i];return box(x,54,135,198,i===r?Y:i<r?'#37605d':M,i===r?'#4e4223':'#0c282d',9)+txt(x+67,103,'ABC'[s],i===r?Y:M,38,true)+txt(x+67,163,['01 · 03 · 06','02 · 03 · 07','01 · 04 · 08'][s],D,16,true)+txt(x+67,213,i===r?'本轮':i<r?'已用':'待抽',i===r?Y:D)});
+ caption='第 '+(k+1)+' 轮 · 本副牌还剩 '+(2-r)+' 张';buttons=btn(r===2?'重洗并抽牌':'下一轮抽牌',(k+1)%6)
+ }else if(kind==='door'){
+ let i=pg<=32?0:pg>=41?2:pg-32;title=['标准门','开放通道','碎石封堵','条件通行','可破坏门','清除阻挡后','能量屏障','地形接缝','现场插曲'][i];
+ v=line(48,270,512,270,M,2)+path('M144 270V104L213 39H347L416 104V270H384V116L337 69H223L176 116V270Z','#235154')+path('M177 268V116L223 70H337L383 116V268Z','#081b20','#275451');
+ if(!i)v+=path('M183 264V122L225 79H335L377 122V264Z','#245458')+line(280,79,280,264,M)+circ(280,175,23,Y)+circ(280,175,10,Y,Y);
+ if([2,3,4,5].includes(i))v+=loop(i===5?5:22,j=>{let x=154+(j%5)*48+Math.cos(j*12)*15,y=268-Math.floor(j/5)*43;return path(`M${x} ${y}l-14 -31 30 -21 33 18 -3 34Z`,j%2?'#32575a':'#1e3b41',D,1.3)});
+ if(i===4)v+=path('M285 81L252 140L294 168L265 201L287 267','none',Y,5);
+ if(i===6)v+=loop(11,j=>line(181,122+j*13,380,122+j*13,Y,1.9));
+ if(i===7)v+=path('M42 266L172 178L263 217L403 155L513 240V270H42Z','#6d5530',Y);
+ if(i===8)v+=circ(280,161,59,M,'#265355')+circ(280,161,42,D,'none')+circ(265,149,10,Y,Y);
+ caption='连接点示意 · '+title;buttons=btn('切换示例',-1)
+ }else if(kind==='layers'||kind==='persist'){
+ let p=kind==='persist';title=p?'远近切换时的常驻内容':'同一布局，两种时间版本';
+ v=loop(3,i=>{let y=201-66*i;return path(`M46 ${y}l112 -48 133 48 -113 50Z`,['#193e45','#255d5e','#63512b'][i],i===2?Y:M)+line(210,y,316,y,i===2?Y:M,1.5)+txt(414,y,(p?(k?['完整房间','近景玩法','常驻内容']:['低精度代理','远景显示','常驻内容']):(k?['房间骨架','未来环境','机器人']:['房间骨架','早期环境','Kerberon']))[i],i===2?Y:M)});
+ buttons=pick(p?['远处','近处']:['早期','未来']);caption=p?'常驻 · 雾、传送台、贴花':'只切换需要替换的内容'
+ }else if(kind==='ref'){
+ title='同一房间跨越两个网格单元';v=loop(3,i=>{let x=100+180*i;return (i?line(x-140,145,x-38,145):'')+circ(x,145,44,i===1&&!k?Y:M)+txt(x,145,(k?[1,0,1]:[1,2,1])[i],k&&i===1?R:Y,31,true)+txt(x,231,(k?['原计数','先离开','再进入']:['原计数','先进入','再离开'])[i],D)});buttons=pick(['先加后减','先减后加']);caption=k?'中间态误归零，可能触发卸载':'引用始终大于零'
+ }else if(kind==='code'){
+ title='查询结构 · 简化伪代码';
+ let s=pg===59?'for (auto* actor : Nearby&lt;T&gt;(pos, r)) {\n    <b>Visit(actor)</b>;\n}':'CellsNear(position, radius)\n  | <b>map</b>(objectsInCell)\n  | join\n  | <b>map</b>(ownerExceptSelfAs&lt;T&gt;)\n  | filter(nonNull)\n  | uniqueByIdentity';
+ if(pg===60)s=s.replaceAll('map','transform');body='<pre>'+s+'</pre>';caption=pg===60?'去重为自定义步骤':'查询示意 · 保留核心步骤'
+ }else if(kind==='lod'){
+ title='远近细节对照 · 示意';let rough=k===0;
+ v=path('M32 271H525','none',D)+path(rough?'M109 268V207H144V168H178V133H214V97H248V60H351V97H383V133H418V268Z':'M109 268V208L251 61H347L417 132V268Z',rough?'#285254':'#224b51',M);
+ v+=line(111,207,252,60,Y,2,'6 6')+loop(4,i=>box(211+i*46,169,25,97,D,'#102930'));
+ if(k===2)v+=loop(4,i=>box(213+i*46,176,21,34,Y,'#776030')+line(216+i*46,231,233+i*46,231,Y,4));caption=['注意斜边上的阶梯','保留建筑轮廓','叠加表面细节'][k];buttons=pick(['粗体素','简化网格','加贴花'])
+ }else if(kind==='land'){
+ title='房间与外部地表 · 剖面示意';let y=k?174:257;
+ v=path(`M18 223L77 175L142 ${y}H404L480 192L542 237V289H18Z`,'#235050',M)+box(142,66,262,108,Y,'#423b21')+txt(273,119,'手工房间',Y)+line(142,176,404,176,Y,3);
+ if(k===2||k===3)[[42,209],[78,175],[108,175],[437,182],[495,205]].forEach(([x,yy],j)=>{let h=35+j%3*20;v+=k===2?line(x,yy,x,yy-h,M,3)+path(`M${x} ${yy-h-30}l-16 52h32Z`,'#276360',M):box(x-12,yy-h-27,24,h+27,M,'#225357')});
+ caption=['地面与房间间有空隙','顶点贴合房间底部','排除房间范围内的树','同样的分布，不同的资产'][k];buttons=pick(['原地形','贴合','植被','高楼'])
+ }else if(kind==='pool'){
+ title='已通过验证的布局池';let sel=[4,9,2,7,4,11][k];
+ v=loop(12,i=>{let x=55+(i%4)*118,y=37+Math.floor(i/4)*85;return box(x,y,93,69,i===sel?Y:D,i===sel?'#544623':'#133337')+line(x+15,y+34,x+78,y+34,M,3)+loop(3,j=>{let a=x+20+j*26,b=y+34+(j===(i%3)?(i%2?16:-16):0);return line(a,b,a,y+34,M,2)+box(a-6,b-6,12,12,i===sel?Y:M)})});caption='抽中示例布局 '+pad(sel+1)+' · 允许重复';buttons=btn('再抽一次',(k+1)%6)
+ }else if(kind==='qa'){title='现场问答 · '+pad(k+1)+' / 07';let a=QA[k];body=`<div class="qa"><div class="row">${pick(QA.map((q,i)=>pad(i+1)))}</div><h3>${a[1]}</h3><p>${a[2]}</p></div>`;caption=time(a[0])+' · 录像定位';buttons=btn('下一问',(k+1)%7)}
+ if(!body)body=`<svg viewBox="0 0 560 320" role="img" aria-label="${title}" class="diagram">${v}</svg>`;
+ return `<figcaption><span>${title}</span><span class="data">FIG. ${pad(pg)}</span></figcaption>${body}${buttons||caption?`<div class="controls"><span>${caption}</span><div class="row">${buttons}</div></div>`:''}`
+}
+
+
+function currentTime(){return pg===95?QA[step][0]:P[pg-1][0]}
+function showFig(){
+ let f=$('fig');if(!f)return;
+ f.innerHTML=diagram(P[pg-1][4]);$('stamp').textContent=time(currentTime());
+ f.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{let n=Number(b.dataset.step);if(n===-1)return go(pg>=40?32:Math.max(32,pg+1));step=n;showFig()})
+}
+function go(n,record=true){
+ pg=Math.min(96,Math.max(1,Number(n)||1));
+ if(record&&location.hash!=='#p'+pg)history.pushState(null,'','#p'+pg);
+ const [s,title,lead,body,kind]=P[pg-1];sec=sections.findLastIndex(x=>x[0]<=pg);
+ step=({11:4,27:1,46:1,51:1,52:2,53:3,66:1,67:1,69:1,70:2,71:2,76:1,77:2,78:3,79:6,83:1,91:2})[pg]||0;
+ document.title=title+' · 《死亡回归》GDC 2022 中文讲义';
+ $('pdf').href=pdfURL+'#page='+pg;
+ $('count').innerHTML=`<b>${pad(pg)}</b><span> / 96</span>`;$('section').textContent=sections[sec][1];$('prev').disabled=pg===1;
+ $('nxt').innerHTML=pg===96?'回封面 '+ico('left'):'<span>下一页</span>'+ico('right');
+ $('bar').innerHTML=sections.map(([start,name],i)=>{let l=(sections[i+1]?.[0]||97)-start;return `<button style="flex:${Math.max(l,4)};--pct:${Math.max(0,Math.min(100,(pg-start+1)*100/l))}%" data-page="${start}" title="${name}" aria-label="${name}"></button>`}).join('');
+ $('main').innerHTML=pg===1?`<article class="hero"><canvas id="terrain" aria-hidden="true"></canvas><div class="copy"><div class="eyebrow">NEVER THE SAME TWICE</div><h1>每次都不同</h1><div class="subtitle">《死亡回归》的程序化世界布局</div><div class="speaker"><strong>Ethan Watson</strong><span>/</span>Housemarque</div><div class="row"><button class="primary" data-page="2">开始阅读 ${ico('right')}</button><small>中文讲义 · 96 页</small></div></div><span class="data">RETURNAL　/　WORLD LAYOUT　+　01</span></article>`:
+ `<article><section class="copy"><div class="eyebrow">${pad(sec+1)}　${sections[sec][1]}</div><h1>${title}</h1><p class="lead">${lead}</p><p>${body}</p><div class="refs"><button id="playHere">${ico('play')}<span id="stamp">${time(s)}</span> 对照录像</button><a target="_blank" rel="noopener" href="${$('pdf').href}">原稿第 ${pg} 页 ↗</a></div></section><figure id="fig"></figure></article>`;
+ if(pg===1)paint();else{$('playHere').onclick=watch;showFig()}
+ $('main').scrollTop=0;
+}
+function idx(){let m=location.hash.match(/^#p?(\d+)$/);return m?Number(m[1]):1}
+window.onpopstate=()=>go(idx(),false);
+document.addEventListener('click',e=>{let x=e.target.closest('[data-page]');if(x){$('toc').close();go(+x.dataset.page)}});
+$('prev').onclick=()=>go(pg-1);$('nxt').onclick=()=>go(pg===96?1:pg+1);$('brand').onclick=()=>go(1);
+function list(){
+ let q=$('query').value.trim().toLowerCase(),out='';
+ sections.forEach(([n,title],i)=>{
+ let last=(sections[i+1]?.[0]||97)-1,rows='';
+ for(let j=n;j<=last;j++){let p=P[j-1];if(q&&(/^\d+$/.test(q)?Number(q)!==j:!(title+p.slice(1).join(' ')+(j===95?JSON.stringify(QA):'')).toLowerCase().includes(q)))continue;
+ rows+=`<button data-page="${j}" class="${j===pg?'active':''}"><span>${pad(j)}</span>${p[1]}<span>${time(p[0])}</span></button>`}
+ if(rows)out+=`<details ${q||i===sec?'open':''}><summary>${pad(i+1)}　${title}<span>${pad(n)} – ${pad(last)}</span></summary>${rows}</details>`});
+ $('listing').innerHTML=out||'没有找到相关内容，试试“流送”“牌组”或页码。'
+}
+$('query').oninput=()=>{list();$('toc').scrollTop=0};
+$('contents').onclick=$('count').onclick=()=>{$('query').value='';list();$('toc').showModal();$('query').focus({preventScroll:true});$('toc').scrollTop=0;let act=$('listing').querySelector('.active');if(act&&act.offsetTop>$('toc').clientHeight-60)$('toc').scrollTop=act.offsetTop-$('toc').clientHeight*.4};
+document.querySelectorAll('[data-close]').forEach(e=>e.onclick=()=>e.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(e=>e.onclick=a=>{if(a.target===e&&a.clientX<e.getBoundingClientRect().left||a.target===e&&a.clientX>e.getBoundingClientRect().right)e.close()});
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+if(!document.fullscreenEnabled)$('full').style.display='none';
+const vid=$('vid');let source='',dest=0,subFile='',track=null;
+function note(){ $('info').textContent=(source?'已选择本地录像。':'选择已下载的 MP4，即可跳到本页时间。')+(track?' 已载入简中字幕。':' 可同时选择配套的 SRT。')+' 文件仅在本机读取，不会上传。'}
+function putSubs(str){
+ if(!str)return;
+ if(track){track.remove();URL.revokeObjectURL(subFile)}
+ const raw=str.replace(/^\uFEFF/,'').replace(/\r/g,'');
+ const vtt=raw.startsWith('WEBVTT')?raw:'WEBVTT\n\n'+raw.replace(/(\d\d:\d\d:\d\d),(\d{3})/g,'$1.$2');
+ subFile=URL.createObjectURL(new Blob([vtt],{type:'text/vtt;charset=utf-8'}));
+ track=document.createElement('track');track.kind='subtitles';track.srclang='zh-CN';track.label='简体中文 · 校订版';track.src=subFile;track.default=true;vid.append(track);track.track.mode='showing';note()
+}
+function play(){
+ if(!source){$('mp4').click();return}
+ if(vid.readyState>=1)vid.currentTime=dest;
+ vid.play().catch(()=>{if(vid.error)$('info').textContent='无法打开本地录像。请点“选本机录像”重新指定 MP4。'})
+}
+function useVideo(src){source=src;vid.src=src;vid.onloadedmetadata=()=>{vid.currentTime=dest;if(track){for(let tr of vid.textTracks)tr.mode=tr===track.track?'showing':'disabled'}};note();play()}
+$('mp4').onchange=()=>{const f=$('mp4').files[0];if(!f)return;if(source.startsWith('blob:'))URL.revokeObjectURL(source);useVideo(URL.createObjectURL(f))};
+$('srt').onchange=async()=>{const f=$('srt').files[0];if(f)putSubs(await f.text())};
+document.querySelectorAll('label.mini').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter')l.querySelector('input').click()});
+vid.onerror=()=>{source='';$('info').textContent='未能自动读取录像，请选择本机 MP4。文件不会上传。'};
+function watch(){
+ dest=currentTime();$('mTitle').textContent='第 '+pg+' 页 · '+P[pg-1][1];$('viewer').showModal();
+ if(!track&&subText)putSubs(subText);
+ $('jump').textContent='从 '+time(dest)+' 播放';note();
+ if(!source&&offline)useVideo('Never-The-Same-Twice.mp4');else if(source)play()
+}
+$('viewer').onclose=()=>vid.pause();$('movie').onclick=watch;$('jump').onclick=play;
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;
+ let n={ArrowLeft:pg-1,ArrowRight:pg+1,PageDown:pg+1,PageUp:pg-1,Home:1,End:96}[e.key];
+ if(n!==undefined){e.preventDefault();go(n)}
+ if(e.key==='/'){e.preventDefault();$('contents').click()}
+});
+let touch;
+$('main').addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+$('main').addEventListener('touchend',e=>{if(!touch)return;let t=e.changedTouches[0],d=t.clientX-touch.clientX;if(Math.abs(d)>65&&Math.abs(d)>Math.abs(t.clientY-touch.clientY)*2)go(pg+(d<0?1:-1));touch=null},{passive:true});
+go(idx(),false);
+</script></body></html>
